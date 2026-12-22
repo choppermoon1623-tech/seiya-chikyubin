@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>聖夜の地球便｜時差と風で世界をめぐるフライトゲーム</title>
+<meta name="description" content="回り続ける3Dの地球をそりで飛び、街が25日の0時から5時のあいだにプレゼントを届けるゲーム。時差・日付変更線・偏西風が攻略法になる。中学生向け、登録不要・無料。">
+<meta property="og:title" content="聖夜の地球便"><meta property="og:description" content="朝が来る前に、世界22の街へ。時差と風を味方につけるフライトゲーム。"><meta property="og:image" content="https://choppermoon1623-tech.github.io/seiya-chikyubin/ogp.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#101c44">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Dela+Gothic+One&display=swap">
+<style>/* =========================================================
+   hm-app-ui デザイントークン（ひろふみさんのアプリ共通）
+   使い方：アプリの <style> の先頭にこのブロックをそのまま貼る。
+   変えてよいのは「アプリごとに変える」と書いた行だけ。
+   ========================================================= */
+
+/* ---------- 紙テーマ（既定：教材・校務・ツール） ---------- */
+:root{
+  /* 面 */
+  --bg:#f6f4ef;        /* ページの地。白にしない（目が疲れにくい生成り） */
+  --soft:#faf8f4;      /* セクションの地・入力欄の地 */
+  --card:#ffffff;      /* カードの面 */
+  --line:#e3dfd6;      /* 罫線 */
+  --line2:#cfc8bb;     /* 入力欄・ボタンの枠（罫線より一段濃い） */
+
+  /* 文字 */
+  --ink:#1f2430;       /* 本文 */
+  --sub:#565e6c;       /* 補助（地の上で 5:1 以上） */
+  --dim:#857d70;       /* 注記・無効（大きい文字か飾りだけに使う） */
+
+  /* アクセント（アプリごとに変える：下の色見本から1つ） */
+  --accent:#2b52b0;    /* 主ボタン・選択中・リンク */
+  --accent-ink:#ffffff;/* アクセントの上の文字 */
+  --accent-bg:#eaf0fb; /* アクセントの薄い地 */
+  --accent-dk:#1e3d87; /* ホバー・押下 */
+  --accent-text:var(--accent); /* アクセントを文字・線に使うとき（地の上で 4.5:1 以上の色） */
+
+  /* 状態（意味が決まっている色。アクセントに流用しない） */
+  --ok:#1c7a56;  --ok-bg:#e9f4ee;
+  --warn:#8a5a00;--warn-bg:#fdf3dc;
+  --ng:#b3361f;  --ng-bg:#fbebe6;
+
+  /* 形 */
+  --r:14px;            /* カード */
+  --r-sm:9px;          /* ボタン・入力欄 */
+  --r-pill:999px;      /* バッジ・チップ */
+  --r-check:4px;       /* チェックボックス */
+  --shadow:0 1px 2px rgba(30,34,44,.05),0 6px 20px rgba(30,34,44,.06);
+  --shadow-up:0 2px 4px rgba(30,34,44,.06),0 12px 32px rgba(30,34,44,.10);
+
+  /* 間隔（この6段だけ使う） */
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:40px;
+
+  /* 文字サイズ（デジタル庁デザインシステム準拠：本文・UIは16px以上、14px未満は使わない） */
+  --fs-xs:14px; --fs-sm:15px; --fs:16px; --fs-lg:18px; --fs-h2:22px; --fs-h1:30px;
+  --fs-display:44px;   /* 表紙・結果発表など1画面1か所だけ。本文との差をはっきり付ける */
+  /* 行間：本文1.75（160〜175%）、見出し1.4、表・ボタンの1行は1.2 */
+  --lh:1.75; --lh-head:1.4; --lh-tight:1.2;
+  --ls:.02em;          /* 和文の字間。26px以下は2%、それより大きい見出しは0〜1% */
+
+  /* 押せる大きさ（Chromebook・iPad の指） */
+  --tap:44px;
+
+  /* 書体：本文は UD、見出しは丸みのある角ゴ */
+  --f-body:"BIZ UDPGothic","Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo",system-ui,sans-serif;
+  --f-head:"Zen Kaku Gothic New","BIZ UDPGothic","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;
+  --f-mono:ui-monospace,"BIZ UDGothic",Consolas,monospace;
+
+  --maxw:960px;        /* 読む画面。操作盤は 1240px まで広げてよい */
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+
+
+
+:root{--night:#101c44;--deep:#0a1230;--cream:#fbf1da;--lamp:#ffcf6b;--coral:#ec6a52;--mint:#a9d8c6;--glass:#101c44e6;--bg:var(--night);--card:var(--cream);--soft:#fffaf0;--accent:#c23f2b;--accent-dk:#8f2a1b;--accent-text:#b03421;--line:#dccfae;--line2:#a99a74;--ink:#17214a;--sub:#4b5273;--f-head:"Dela Gothic One","Zen Kaku Gothic New","BIZ UDPGothic",sans-serif;--r:10px;--r-sm:8px;
+--mail:repeating-linear-gradient(-45deg,#c23f2b 0 14px,#fbf1da 14px 22px,#1f6f78 22px 36px,#fbf1da 36px 44px)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--deep);color:var(--ink);font:var(--fs)/var(--lh) var(--f-body);letter-spacing:var(--ls)}
+#cv{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}.flat #cv{display:none}
+h2,h3{font-family:var(--f-head);font-weight:400;line-height:var(--lh-head);margin:0 0 var(--s3)}h2{font-size:var(--fs-h1)}h3{font:700 var(--fs-lg)/1.5 var(--f-body)}p{margin:0 0 var(--s3)}
+button{font:inherit;color:inherit;letter-spacing:inherit;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid #1b63c9;outline-offset:2px;box-shadow:0 0 0 2px #fff}.num{font-variant-numeric:tabular-nums}.small{font-size:var(--fs-xs);color:var(--sub)}
+.btn{min-height:48px;padding:var(--s2) var(--s4);border:1.5px solid var(--line2);border-radius:var(--r-sm);background:var(--soft);font-weight:700;line-height:var(--lh-tight);transition:transform .08s,background .12s}.btn:active,.stage:active,.ord:active,.ctl.on{transform:translateY(2px)}.btn:hover{background:#fff}
+.btn.main{background:var(--accent);border-color:var(--accent-dk);color:#fff;padding-inline:var(--s5);box-shadow:0 3px 0 var(--accent-dk)}.btn.main:hover{background:#cf4a35}.btn.main:active{box-shadow:none}.btn.mini{min-height:44px;font-size:var(--fs-xs);padding:var(--s1) var(--s3)}.btn.danger{color:var(--ng);border-color:var(--ng)}
+.scr{position:fixed;inset:0;pointer-events:none}.scr>*{pointer-events:auto}.row{display:flex;gap:var(--s3);justify-content:flex-end;flex-wrap:wrap}.col{display:grid;gap:var(--s3)}
+.sheet{background:var(--cream)}
+#load{position:fixed;inset:0;z-index:9;display:grid;place-content:center;background:var(--night);color:var(--cream);font:400 var(--fs-h2) var(--f-head)}
+.stars{white-space:nowrap}.stars i{font-style:normal;color:#b9ac8b;font-size:20px;line-height:1}.stars i.on{color:#b3700a}
+/* 表紙 */
+#title{background:var(--night)}#titleBg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}#title::after{content:"";position:absolute;inset:0;background:linear-gradient(#0a1230a6 0,#0a123000 45%,#0a123000 62%,#0a1230d9 92%);pointer-events:none}
+#logo{position:absolute;z-index:1;left:0;right:0;top:4vh;margin:0;text-align:center;font:400 clamp(56px,min(15vw,15vh),128px)/1.02 var(--f-head);color:var(--cream);letter-spacing:.02em;text-shadow:0 .035em 0 var(--coral),0 .07em 0 var(--accent-dk),0 .1em .3em #000a;animation:drop .7s var(--ease) both}@media (min-aspect-ratio:1/1){#logo br{display:none}}
+.tcta{position:absolute;z-index:2;left:0;right:0;bottom:max(4vh,16px);text-align:center;color:#fff;padding:0 var(--s4)}.tcta .btn{font-size:var(--fs-h2);min-height:64px;padding-inline:var(--s6)}.tcta p{margin:var(--s4) 0 0;text-shadow:0 1px 4px #000}@keyframes drop{from{opacity:0;transform:translateY(-24px)}}
+/* 配達局 */
+#office{display:flex;align-items:stretch}.desk{width:min(460px,100%);margin:var(--s4);padding:0 var(--s4) var(--s4);border-radius:var(--r);overflow:auto;box-shadow:0 16px 50px #000a}.desk::before,dialog::before{content:"";display:block;height:12px;background:var(--mail);margin:0 calc(var(--s4)*-1) var(--s4)}
+.dhead{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);flex-wrap:wrap;margin-bottom:var(--s3)}.dhead h2{margin:0;font-size:var(--fs-h2)}#stages{display:grid;gap:var(--s2)}
+.stage{display:grid;grid-template-columns:52px 1fr auto;gap:var(--s3);align-items:center;text-align:left;min-height:64px;padding:var(--s2) var(--s3);border:1.5px solid var(--line2);border-radius:var(--r-sm);background:var(--soft);line-height:1.4}.stage b{display:block;font:700 var(--fs-lg)/1.35 var(--f-body)}.stage .st span{font-size:var(--fs-xs);color:var(--sub)}.stage .no{display:grid;place-content:center;height:44px;border-radius:var(--r-pill);background:var(--night);color:var(--cream);font-weight:700;font-size:var(--fs-xs)}.stage:hover{background:#fff}.stage.next{border:3px solid var(--accent)}.stage.next .no{background:var(--accent)}.stage.lock{background:none;border-style:dashed}.stage.lock .no{background:#6a7090}
+@media (max-width:700px){#office{align-items:flex-end}.desk{margin:0;width:100%;max-height:68vh;border-radius:var(--r) var(--r) 0 0}}
+/* 飛行 */
+#labels{position:fixed;inset:0;pointer-events:none;overflow:hidden}#labels span{position:absolute;left:0;top:0;font-weight:700;font-size:var(--fs-xs);line-height:1.3;color:#fff;background:var(--glass);padding:2px 8px;border-radius:var(--r-pill);white-space:nowrap;opacity:0}#labels .to{background:var(--lamp);color:var(--ink);font-size:var(--fs)}
+.hud{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--s3);padding:var(--s3)}.hud .btn{white-space:nowrap;background:var(--glass);border-color:#ffffff66;color:#fff}.hud .btn:hover{background:#26386f}
+#clock{background:var(--glass);color:#fff;border-radius:var(--r);padding:var(--s2) var(--s4);line-height:1.35;font-size:var(--fs-xs)}#clock b{display:block;font:700 var(--fs-h2)/1.25 var(--f-body);color:var(--lamp)}#clock span{display:block;white-space:nowrap}#under:empty{display:none}
+#mapBox{position:absolute;right:var(--s3);top:72px;width:280px;border:2px solid var(--cream);border-radius:var(--r-sm);overflow:hidden;background:var(--night);box-shadow:0 6px 20px #0008;line-height:0;pointer-events:none}#mm{width:100%;display:block}#mapBox.wide{width:min(880px,calc(100vw - 24px),calc((100vh - 290px)*2));right:50%;transform:translateX(50%)}
+.flat #mapBox{width:min(1000px,calc(100vw - 24px),calc((100vh - 290px)*2));right:50%;transform:translateX(50%);top:110px}.flat #mapBtn{display:none}
+#card{position:absolute;left:var(--s3);top:112px;width:200px;background:#fff;padding:8px;box-shadow:0 10px 26px #0009;transform:translateX(-130%) rotate(-7deg);transition:transform .5s var(--ease);pointer-events:none;line-height:1.4}#card.on{transform:rotate(-3deg)}#card img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}#card b{font-size:var(--fs-xs);display:block;margin-top:4px}
+.deck{position:absolute;left:0;right:0;bottom:0;padding:0 var(--s3) max(var(--s3),env(safe-area-inset-bottom));pointer-events:none;display:grid;gap:var(--s2)}.deck>*{pointer-events:auto}
+#orders{display:flex;gap:var(--s2);overflow-x:auto;width:fit-content;max-width:100%;margin:0 auto;padding:4px;scrollbar-width:thin;scrollbar-color:#ffffff88 transparent}#orders:empty{display:none}
+.ord{flex:none;min-height:52px;min-width:112px;border:2px solid #ffffff55;border-radius:var(--r-sm);background:var(--glass);color:#fff;line-height:1.35;padding:var(--s1) var(--s3);text-align:left}.ord b{display:block}.ord span{font-size:var(--fs-xs);color:#dbe2fb;white-space:nowrap}.ord[data-v=ok]{border-color:var(--lamp)}.ord[data-v=ok] span{color:var(--lamp)}.ord[aria-pressed=true]{background:var(--cream);border-color:var(--lamp);color:var(--ink)}.ord[aria-pressed=true] span{color:var(--sub)}
+#info{justify-self:center;background:var(--glass);color:#fff;border-radius:var(--r-sm);padding:var(--s2) var(--s4);line-height:1.5;text-align:center;max-width:720px;pointer-events:none}#info b{color:var(--lamp)}
+#ctl{display:flex;justify-content:space-between;align-items:center;gap:var(--s2);pointer-events:none}#ctl>*{pointer-events:auto}.pair{display:flex;gap:var(--s2)}
+.ctl{width:68px;height:68px;border-radius:var(--r-pill);border:2px solid #ffffff77;background:var(--glass);color:#fff;font-weight:700;display:grid;place-content:center;touch-action:none;user-select:none;-webkit-user-select:none;padding:0;line-height:1.2}.ctl svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.ctl.w{width:84px}.ctl.on{background:var(--lamp);color:var(--ink)}#en{display:block;width:52px;height:7px;border-radius:4px;background:#ffffff40;margin:5px auto 0;overflow:hidden}#en i{display:block;height:100%;background:var(--lamp)}.ctl.on #en i{background:var(--accent)}
+#drop.dim{background:#5b6288;border-color:#3d4468;box-shadow:none}.lane{border-width:3px}.lane.l0{border-color:#ff9a80}.lane.l1{border-color:#fff}.lane.l2{border-color:var(--lamp)}#info b{white-space:nowrap}
+#drop{white-space:nowrap;min-height:64px;font-size:var(--fs-lg);animation:pop .35s var(--ease)}@keyframes pop{from{transform:scale(.7)}}
+#toast{position:fixed;z-index:5;left:50%;top:84px;transform:translate(-50%,-20px);background:var(--cream);color:var(--ink);font-weight:700;border-left:8px solid var(--coral);border-radius:var(--r-sm);padding:var(--s3) var(--s4);opacity:0;transition:.25s;pointer-events:none;width:max-content;max-width:min(520px,calc(100vw - 24px));line-height:1.5}#toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:760px){#mapBox{width:168px;top:68px}#mapBox.wide{top:150px}#toast{top:164px}#card{width:150px;top:120px}.hud{padding:var(--s2)}.hud .row{gap:var(--s2);flex-wrap:nowrap}.hud .btn{padding-inline:var(--s2)}#clock{padding:var(--s1) var(--s3)}#info{font-size:var(--fs-xs)}.ctl{width:60px;height:60px}.ctl.w{width:66px;font-size:var(--fs-xs)}#en{width:44px}#drop{padding-inline:var(--s3);font-size:var(--fs)}}
+@media (max-width:400px){#ctl,.pair{gap:5px}.ctl{width:50px;height:56px}.ctl.w{width:58px}#drop{padding-inline:10px}}
+@media (max-height:520px){.brief{grid-template-columns:80px 1fr}img.wide{max-height:36vh}.deck{gap:4px}.ord{min-height:44px;line-height:1.2;padding-block:2px}.ctl{width:52px;height:52px}#mapBox{width:180px;top:64px}#drop{min-height:50px}#logo{font-size:15vh}}
+/* 窓 */
+dialog{border:0;border-radius:var(--r);padding:0 var(--s4);width:min(620px,calc(100vw - 20px));max-height:calc(100dvh - 20px);overflow:auto;color:var(--ink);box-shadow:0 20px 70px #000c}dialog.big{width:min(860px,calc(100vw - 20px))}dialog.story{width:min(780px,calc(100vw - 20px))}dialog::backdrop{background:#0a1230a8}dialog .row{margin-top:var(--s4);position:sticky;bottom:0;background:var(--cream);padding-block:var(--s2) var(--s4)}
+.wide{max-width:100%}img.wide{width:100%;max-height:46vh;object-fit:cover;display:block;border-radius:var(--r-sm);margin-bottom:var(--s4)}.tell{font-size:var(--fs-lg)}
+.brief{display:grid;grid-template-columns:150px 1fr;gap:var(--s4);align-items:start}.brief img{width:100%}.brief .small{margin:0}.goal{border-top:2px dashed var(--line2);padding-top:var(--s3);margin:0}@media (max-width:560px){.brief{grid-template-columns:1fr}.brief img{width:88px;float:left}}
+.album{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:var(--s3)}.pc{border:0;background:#fff;padding:8px;box-shadow:0 2px 8px #0003;text-align:left;line-height:1.4;font-size:var(--fs-xs)}.pc img,.pc span{width:100%;aspect-ratio:3/2;object-fit:cover;display:grid;place-content:center;margin-bottom:4px}.pc.no{background:none;box-shadow:none;border:1.5px dashed var(--line2);color:var(--sub)}.pc.no span{font:400 28px var(--f-head)}
+.res{font-size:var(--fs-h1)}.score{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s4);margin-bottom:var(--s4)}.score .stars i{font-size:38px}.score b{font:700 var(--fs-h2) var(--f-body)}.score b,.new{white-space:nowrap}.new{background:var(--lamp);border-radius:var(--r-pill);padding:2px 12px;font-weight:700;font-size:var(--fs-xs)}
+.learn{background:#fff;border-left:8px solid #1f6f78;padding:var(--s3) var(--s4);margin-bottom:var(--s4)}.learn p{margin:0}.log{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--s2) var(--s4)}.log li{border-top:1.5px solid var(--line);padding-top:var(--s2);line-height:1.55}.log span{font-size:var(--fs-xs);color:var(--sub)}.log b{display:block}.log .x b{color:var(--sub)}
+.help{margin:0;display:grid;grid-template-columns:auto 1fr;gap:var(--s2) var(--s4)}.help dt{font-weight:700}.help dd{margin:0}
+#rm{width:100%;display:block;border-radius:var(--r-sm);margin-bottom:var(--s2)}.key{font-size:var(--fs-xs);display:flex;flex-wrap:wrap;gap:4px 16px}.key span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.key i{width:26px;height:6px;border-radius:3px}.k1{background:#ffcf6b}.k2{background:#7fbfa8}.k3{background:#fff;border:1.5px dashed #555}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:480px){#orders:has(.lane){width:100%;gap:6px;overflow:visible}.lane{flex:1;min-width:0;padding-inline:6px;text-align:center}.lane span{white-space:normal}}
+@media (max-height:520px){#mapBox.wide{top:8px;width:min(calc(100vw - 480px),calc((100vh - 200px)*2))}}
+#orders.grid{flex-wrap:wrap;justify-content:center;max-height:min(44vh,330px);overflow:auto;background:#0a1230b3;border-radius:var(--r)}@media (max-width:480px){#orders.grid{display:grid;grid-template-columns:1fr 1fr;width:100%}}
+</style></head><body>
+<canvas id="cv" aria-hidden="true"></canvas><div id="labels" aria-hidden="true"></div>
+<div id="load" role="status">地球を回しています……</div>
+<main>
+<section id="title" class="scr" hidden><img id="titleBg" src="img/title.webp" alt=""><h1 id="logo">聖夜の<br>地球便</h1><div class="tcta"><button class="btn main" id="start">配達局へ行く</button><p>朝が来る前に、世界22の街へプレゼントを届けよう</p></div></section>
+<section id="office" class="scr" hidden><div class="desk sheet"><div class="dhead"><h2>配達の指令書</h2><div class="row"><button class="btn mini" id="album"></button><button class="btn mini menuBtn">メニュー</button></div></div><div id="stages"></div></div></section>
+<section id="fly" class="scr" hidden>
+<div class="hud"><div id="clock"><span id="ckL">日本の時刻</span><b id="ckT" class="num"></b><span id="under"></span></div><div class="row"><button class="btn mini" id="mapBtn" aria-pressed="false">大きい地図</button><button class="btn mini menuBtn">メニュー</button></div></div>
+<div id="mapBox"><canvas id="mm" role="img" aria-label="世界地図。そりと届け先の位置"></canvas></div>
+<div id="card" aria-hidden="true"><img alt=""><b></b></div>
+<div class="deck"><div id="orders" role="group" aria-label="届け先を選ぶ"></div><div id="info" aria-live="polite"></div>
+<div id="ctl"><div class="pair"><button class="ctl" id="cL" aria-label="左へ曲がる"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button><button class="ctl" id="cR" aria-label="右へ曲がる"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button></div><button class="btn main" id="drop" hidden></button><div class="pair"><button class="ctl w" id="cW">待つ</button><button class="ctl w" id="cB">ターボ<i id="en"><i></i></i></button></div></div></div>
+</section>
+</main>
+<dialog id="dlg" class="sheet"><div id="dlgBody"></div></dialog>
+<div id="toast" role="status"></div>
+<script src="img/assets.js"></script><script src="world.js"></script>
+<script>// 街：[名前, 緯度, 経度, 標準時の経線(東経+), 絵はがきの文]。夏時間は考えない。
+const CITY={
+auckland:['オークランド',-36.85,174.76,180,'南半球の12月は夏。クリスマスのころに赤い花をさかせるポフツカワは「ニュージーランドのクリスマスツリー」とよばれる。'],
+sydney:['シドニー',-33.87,151.21,150,'クリスマスは真夏。ビーチで過ごしたり、外でバーベキューをしたりする人が多い。'],
+tokyo:['東京',35.68,139.69,135,'日本の時刻は、兵庫県明石市などを通る東経135度の経線が基準。冬の街はイルミネーションでかざられる。'],
+manila:['マニラ',14.6,120.98,120,'フィリピンはキリスト教徒が多い国。9月ごろからクリスマスの準備が始まり、「パロル」という星形のかざりがともる。'],
+delhi:['デリー',28.61,77.21,82.5,'インドの標準時の経線は東経82.5度。だから日本との時差は、3時間30分という半ぱな数になる。'],
+dubai:['ドバイ',25.2,55.27,60,'砂漠の気候で、12月でも昼は20度をこえる日が多い。イスラム教の国だけれど、街にはツリーもかざられる。'],
+moscow:['モスクワ',55.75,37.62,45,'ロシア正教のクリスマスは1月7日。昔のこよみ（ユリウス暦）を使っているため、13日ずれている。'],
+nairobi:['ナイロビ',-1.29,36.82,45,'赤道のすぐ近くなのに、標高が約1800mあるので一年じゅうすずしい。'],
+cairo:['カイロ',30.04,31.24,30,'エジプトにはコプト教というキリスト教があり、1月7日にクリスマスを祝う。この日は国の祝日。'],
+rovaniemi:['ロバニエミ',66.5,25.73,30,'北極圏の入り口にあり、サンタクロース村で有名。12月は太陽がほとんど出ない。'],
+capetown:['ケープタウン',-33.92,18.42,30,'地中海のまわりとよく似た気候だが、南半球なので12月は夏。外で肉を焼く「ブライ」を楽しむ。'],
+rome:['ローマ',41.9,12.5,15,'キリストが生まれた場面を人形で表す「プレゼピオ」をかざる。1月6日まで、お祝いが続く。'],
+paris:['パリ',48.86,2.35,15,'まきの形をしたケーキ「ビュッシュ・ド・ノエル」を食べる。経度は東経2度なのに、時刻は東経15度に合わせている。'],
+london:['ロンドン',51.51,-.13,0,'経度0度の本初子午線が通る。トラファルガー広場の大きなツリーは、毎年、ノルウェーのオスロ市からおくられる。'],
+reykjavik:['レイキャビク',64.15,-21.94,0,'アイスランドには13人のサンタがいて、12月12日から1人ずつ山を下りてくる、という言い伝えがある。'],
+rio:['リオデジャネイロ',-22.91,-43.17,-45,'真夏のクリスマス。湖にうかぶ大きな光のツリーが有名。'],
+newyork:['ニューヨーク',40.71,-74.01,-75,'ロックフェラーセンターの大きなツリーが有名。ツリーの前にはスケートリンクがある。'],
+lima:['リマ',-12.05,-77.04,-75,'「パネトン」というドライフルーツ入りのパンを、熱いココアといっしょに食べる。'],
+mexico:['メキシコシティ',19.43,-99.13,-90,'12月16日から24日まで「ポサダ」という行事が続き、くす玉のような「ピニャータ」を割る。'],
+losangeles:['ロサンゼルス',34.05,-118.24,-120,'冬でもおだやかな地中海性気候。ヤシの木に電球を巻いてかざる。'],
+anchorage:['アンカレジ',61.22,-149.9,-135,'アラスカの大きな街。冬至のころ、昼の長さは5時間半ほどしかない。'],
+honolulu:['ホノルル',21.31,-157.86,-150,'ハワイ語のメリークリスマスは「メレ・カリキマカ」。日付変更線の東側なので、日本より19時間おくれている。']};
+// 飛行。utc は「24日0時（世界の基準＝経度0度）からの時間」。order=[街, 届ける日]
+const STAGE=[
+{id:'free',n:'じゆう飛行',sub:'好きな街へ',utc:12,end:63,start:[-30,-172],orders:Object.keys(CITY).map(k=>[k,0]),hint:1,free:1,brief:['時間も点数も気にせず、地球を飛びまわろう。','「待つ」を押すと時間が早く進む。昼と夜の動きをながめたり、街に絵はがきをもらいに行ったりできる。']},
+{id:'s1',n:'夜を追いかけろ',sub:'地球の自転',utc:13.4,end:24.5,start:[-42,172],orders:[['sydney',25],['tokyo',25],['manila',25],['delhi',25]],hint:1,need:3,
+ brief:['プレゼントを配れるのは、その街の時刻が<b>25日の0時から5時まで</b>。早いとまだ起きているし、おそいと朝になってしまう。','地球は西から東へ回っている。だから夜は、東の街から順にやってくる。着くのが早すぎたら「待つ」で時間を進めよう。'],
+ learn:['夜は、東から西へうつっていった。','地球が西から東へ自転しているので、東の街ほど先に25日をむかえる。経度15度ごとに、時刻は1時間ずれる。']},
+{id:'s2',n:'時差を読め',sub:'経度15度で1時間',utc:.1+24,end:35,start:[40,-60],orders:[['newyork',25],['london',25],['paris',25],['sydney',25],['moscow',25]],need:3,decoy:'sydney',
+ brief:['ここからは、街の時刻が表示されない。手がかりは<b>日本の時刻</b>と、それぞれの街の<b>標準時の経線</b>だけ。','時差は、経度の差を15でわる。東経どうしなら<b>引き算</b>（東経135度と東経30度なら、105÷15＝7時間）、東経と西経なら<b>足し算</b>。経度0度の街とは、135÷15＝9時間。日本より西の街は、日本より時刻がおくれている。','5つのうち1つは、もう朝で間に合わない。近い街からではなく、<b>先に朝になる街</b>から回ろう。'],
+ learn:['時差＝経度の差÷15','東経135度の日本と西経75度のニューヨークなら、（135＋75）÷15＝14時間。日本のほうが進んでいる。西の街ほど、夜が長く残っている。']},
+{id:'s3',n:'風にのれ',sub:'貿易風と偏西風',utc:25.3,end:40,start:[-22.9,-43.2],wind:2,seq:1,orders:[['capetown',25,'rio',25.3],['mexico',25,'paris',32.6],['honolulu',25,'newyork',36.7]],need:3,hint:1,
+ brief:['急ぎの便が3つ。ふつうに飛んでいては間に合わない。今夜は風が強く、ターボも使えない。','赤道の近くでは東から西へ<b>貿易風</b>が、日本やヨーロッパのある緯度では西から東へ<b>偏西風</b>がふく。','便ごとに、どの緯度を通るか<b>道を1つ選ぼう</b>。追い風なら速く、向かい風なら朝に追いつかれる。やり直しは、3便を通して1回だけ。'],
+ learn:['西へは貿易風、東へは偏西風。','昔の帆船も、大西洋を西へわたるときは赤道よりの貿易風を、ヨーロッパへ帰るときは北の偏西風を使った。飛行機が、東京からアメリカへ行くより帰りのほうが時間がかかるのも、偏西風のため。']},
+{id:'s4',n:'2回目のイブ',sub:'日付変更線',utc:12.05,end:20.5,start:[-41,168],orders:[['auckland',25],['sydney',25],['tokyo',25],['honolulu',24]],need:3,must:'honolulu',
+ brief:['今回の注文は、<b>届ける日</b>が街ごとにちがう。ホノルルは「24日の0時から5時」だ。','オークランドが25日になった瞬間、太平洋の向こうのホノルルは、まだ24日の夜中。','<b>日付変更線</b>を東へこえると、日付は1日もどる。西へこえると、1日進む。'],
+ learn:['日付変更線を東へこえると1日もどる。','オークランドで25日を祝ってから東へ飛ぶと、もう一度24日になる。だから、ほぼ経度180度の線をこえるときに日付を変える約束がある。本物の線は、国の中で日付が分かれないように曲がっている。']},
+{id:'s5',n:'幽霊そりと競争',sub:'地球儀の近道',race:1,need:1,wind:0,
+ legs:[{from:'tokyo',to:'newyork',utc:28.6},{from:'paris',to:'losangeles',utc:32.2},{from:'capetown',to:'sydney',utc:12.8}],
+ brief:['相手は、平らな地図の上をまっすぐ飛ぶ<b>幽霊そり</b>。速さはまったく同じ。勝つには、もっと短い道を見つけるしかない。','地球儀の2つの街を、ぴんと張った糸で結ぶところを想像しよう。糸は、どこを通るだろう？','向きの自動調整は切ってある。左右のキーか、画面を横になぞって曲がろう。1回目だけは、糸の通り道が光って見える。'],
+ learn:['平らな地図のまっすぐは、いちばん近い道ではない。','いちばん短い道（大圏コース）は、北半球では北極のほうへ、南半球では南極のほうへふくらんで見える。ヨーロッパやアメリカへ行く飛行機も、風や決まりを考えながら、この道に近いところを飛ぶ。']},
+{id:'s6',n:'聖夜の世界一周',sub:'22の街へ',utc:12,end:39.1,start:[-33,-176],orders:Object.keys(CITY).map(k=>[k,25]),need:12,final:1,
+ brief:['いよいよ本番。22の街すべてが、それぞれの<b>25日 0時から5時</b>に君を待っている。','東から西へ、夜といっしょに地球を1周しよう。南北にどう寄り道するかが、うでの見せどころ。','近い街ばかり追うと、先に朝になる街をのがす。12で成功、17で星2つ、21で星3つ。次の街を選んでいるあいだは、時計が止まる。'],
+ learn:['夜は、27時間かけて世界の街を通りすぎた。','地球の1回転は24時間。でも、街ごとに5時間の幅があるので、いちばん東の街が25日になってから、いちばん西の街が朝になるまでは、もっと長くかかる。']}];
+
+// 球の上の飛行と時刻の計算（画面なし・nodeでも動く）
+const Sim=(()=>{
+const D=Math.PI/180, dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2], cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]], mix=(a,s,b,t)=>[a[0]*s+b[0]*t,a[1]*s+b[1]*t,a[2]*s+b[2]*t], norm=a=>{const l=Math.hypot(...a)||1;return[a[0]/l,a[1]/l,a[2]/l]};
+const vec=(la,lo)=>[Math.cos(la*D)*Math.cos(lo*D),Math.sin(la*D),-Math.cos(la*D)*Math.sin(lo*D)];
+const ll=p=>[Math.asin(Math.max(-1,Math.min(1,p[1])))/D,Math.atan2(-p[2],p[0])/D];
+const dist=(a,b)=>Math.acos(Math.max(-1,Math.min(1,dot(a,b))))/D;
+const east=p=>norm(cross([0,1,0],p)), toward=(p,q)=>norm(mix(q,1,p,-dot(p,q)));
+const slerp=(a,b,t)=>{const w=Math.acos(Math.max(-1,Math.min(1,dot(a,b))));return w<1e-6?a:norm(mix(a,Math.sin((1-t)*w),b,Math.sin(t*w)))};
+const windAt=la=>{const a=Math.abs(la);return a<30?-1.2*Math.sin(Math.PI*a/30):a<60?1.7*Math.sin(Math.PI*(a-30)/30):-.6*Math.sin(Math.PI*(a-60)/30)};
+const BASE=4.5,RATE=5/60,WAIT=5;                       // 度/秒、1秒で進む時間、待つときの倍率
+const make=(la,lo,to,utc)=>{const p=vec(la,lo);return{p,f:to?toward(p,to):norm(cross(east(p),p).map(v=>-v)),T:utc,en:60,v:BASE,slow:0,turn:0}};
+function step(F,dt,I){ // I={turn,boost,wait,target,wind}
+  let tn=I.turn||0; if(!tn&&I.target&&!I.wait){const t=toward(F.p,I.target),s=dot(cross(F.f,t),F.p),c=dot(F.f,t);tn=-Math.max(-1,Math.min(1,Math.atan2(s,c)*2.2))*.85}
+  F.turn+=(tn-F.turn)*Math.min(1,dt*7); const a=-F.turn*95*D*dt; F.f=norm(mix(F.f,Math.cos(a),cross(F.p,F.f),Math.sin(a)));
+  const b=I.boost&&F.en>0&&!I.wait; F.boosting=b; F.en=Math.max(0,Math.min(100,F.en+(b?-24:3.5)*dt)); F.slow=Math.max(0,F.slow-dt);
+  const goal=I.wait?0:BASE*(b?1.75:1)*(F.slow?.45:1); F.v+=(goal-F.v)*Math.min(1,dt*(I.wait?6:3.2));
+  const w=I.wait?0:windAt(ll(F.p)[0])*(I.wind??1); F.w=w; const e=east(F.p); F.p=norm(mix(mix(F.p,1,F.f,F.v*D*dt),1,e,w*D*dt)); F.f=norm(mix(F.f,1,F.p,-dot(F.f,F.p)));
+  F.T+=dt*RATE*(I.wait?WAIT:1) }
+const local=(T,mer)=>T+mer/15;                        // 24日0時からの時間
+const day=h=>24+Math.floor(h/24), hour=h=>((h%24)+24)%24;
+const clock=h=>{const m=Math.floor(hour(h)*60+1e-6);return `${m/60|0}:${String(m%60).padStart(2,'0')}`};
+const state=(T,mer,d)=>{const h=local(T,mer)-(d-24)*24;return h<0?'early':h<5?'ok':'late'};   // 届けられるか
+const sun=T=>vec(-23.4,180-15*hour(T));                // 太陽が真上にある所
+return{D,dot,cross,mix,norm,vec,ll,dist,east,toward,slerp,windAt,BASE,RATE,WAIT,make,step,local,day,hour,clock,state,sun}})();
+
+/* 聖夜の地球便：ゲーム本体（3Dは Globe、計算は Sim、街と任務は CITY・STAGE） */
+const $=(s,p=document)=>p.querySelector(s), $$=(s,p=document)=>[...p.querySelectorAll(s)];
+const KS=Object.keys(CITY), POS={}; KS.forEach(k=>POS[k]=Sim.vec(CITY[k][1],CITY[k][2]));
+const nm=k=>CITY[k][0], mer=k=>CITY[k][3], merT=m=>m===0?'経度0度':m===180?'経度180度':`${m>0?'東経':'西経'}${Math.abs(m)}度`;
+const hm=h=>{ const m=Math.max(0,Math.round(h*60)); return m<60?`${m}分`:`${m/60|0}時間${m%60?m%60+'分':''}` };
+const when=h=>`${Sim.day(h)}日 ${Sim.clock(h)}`;
+// 日本との時差の説明
+const diff=k=>{ const m=mer(k), d=Math.abs(135-m)/15; if(!d) return '日本と同じ時刻'; const f=m>=0?`（${Math.max(135,m)}−${Math.min(135,m)}）÷15`:`（135＋${-m}）÷15`; return `${f}＝${hm(d)}。${nm(k)}は日本より${hm(d)}${m>135?'進んでいる':'おくれている'}` };
+
+/* ---------- 記録 ---------- */
+const SAVE='seiya-chikyubin-v1'; let S={ star:{},best:{},cards:[],seen:false,end:false,snd:true };
+try{ const o=JSON.parse(localStorage.getItem(SAVE)||'{}'); if(o&&typeof o==='object') S={...S,...o} }catch(e){}
+S.cards=(Array.isArray(S.cards)?S.cards:[]).filter(k=>CITY[k]);
+const save=()=>{ try{ localStorage.setItem(SAVE,JSON.stringify(S)) }catch(e){} };
+
+/* ---------- 音 ---------- */
+let AC,master,bgmG,cur='',bgmSrc,want='';
+const FX={
+  tone(f,t=0,d=.5,v=.16,ty='sine'){ if(!AC||!S.snd) return; const o=AC.createOscillator(),g=AC.createGain(),n=AC.currentTime+t; o.type=ty;o.frequency.value=f; g.gain.setValueAtTime(0,n); g.gain.linearRampToValueAtTime(v,n+.008); g.gain.exponentialRampToValueAtTime(.0001,n+d); o.connect(g).connect(master); o.start(n); o.stop(n+d+.05) },
+  bell(f,t=0,v=.14){ this.tone(f,t,1.1,v); this.tone(f*2.76,t,.5,v*.35); this.tone(f*5.4,t,.22,v*.18) },
+  noise(t,d,f0,f1,v=.2){ if(!AC||!S.snd) return; const n=AC.currentTime+t,b=AC.createBuffer(1,AC.sampleRate*d,AC.sampleRate),x=b.getChannelData(0); for(let i=0;i<x.length;i++) x[i]=(Math.random()*2-1)*(1-i/x.length); const s=AC.createBufferSource(),q=AC.createBiquadFilter(),g=AC.createGain(); s.buffer=b; q.type='bandpass'; q.Q.value=.8; q.frequency.setValueAtTime(f0,n); q.frequency.exponentialRampToValueAtTime(f1,n+d); g.gain.value=v; s.connect(q).connect(g).connect(master); s.start(n) },
+  tap(){ this.noise(0,.05,2600,1400,.16) }, star(i=0){ this.bell(1319*2**([0,2,4,7,9,12][i%6]/12),0,.09) }, drop(){ this.noise(0,.5,2400,300,.14) },
+  ok(){ [784,988,1175,1568].forEach((f,i)=>this.bell(f,i*.08)) }, ng(){ this.tone(220,0,.35,.14,'triangle'); this.tone(175,.14,.5,.14,'triangle') }, arrive(){ this.bell(1047,0,.1); this.bell(1319,.12,.1) }, boost(){ this.noise(0,.7,300,2600,.2) }, storm(){ this.noise(0,.6,500,90,.5) }, line(){ this.tone(523,0,.5,.1); this.tone(392,.16,.7,.1) },
+  win(){ [523,659,784,1047,784,1047,1319].forEach((f,i)=>this.bell(f,i*.12,.13)) } };
+function audioOn(){ if(!AC){ try{ AC=new (window.AudioContext||window.webkitAudioContext)(); master=AC.createGain(); master.gain.value=.8; master.connect(AC.destination); bgmG=AC.createGain(); bgmG.gain.value=.34; bgmG.connect(AC.destination) }catch(e){ return } } if(AC.state==='suspended') AC.resume(); if(want&&want!==cur) music(want) }
+const loadBgm=n=>window.BGM&&BGM[n]?Promise.resolve():new Promise((r,j)=>{ const s=document.createElement('script'); s.src=`audio/${n}.js`; s.onload=r; s.onerror=j; document.head.append(s) });
+async function music(n){ want=n; if(!AC||!S.snd||cur===n) return; cur=n; try{ await loadBgm(n); const B=BGM[n]; if(!B.dec){ const s=atob(B.b64),u=new Uint8Array(s.length); for(let i=0;i<s.length;i++) u[i]=s.charCodeAt(i); B.b64=''; B.dec=AC.decodeAudioData(u.buffer) } const buf=await B.dec; if(cur!==n) return; stopBgm(); const s=AC.createBufferSource(),g=AC.createGain(); s.buffer=buf; s.loop=true; s.loopStart=B.loop; s.loopEnd=B.loop*2; g.gain.setValueAtTime(0,AC.currentTime); g.gain.linearRampToValueAtTime(1,AC.currentTime+.6); s.connect(g).connect(bgmG); s.start(); bgmSrc={s,g} }catch(e){ if(cur===n) cur='' } }
+function stopBgm(){ if(bgmSrc){ const {s,g}=bgmSrc; g.gain.setTargetAtTime(0,AC.currentTime,.25); s.stop(AC.currentTime+1.4); bgmSrc=null } }
+function setSnd(v){ S.snd=v; save(); if(!v){ stopBgm(); cur='' } else { audioOn(); if(want) music(want) } }
+document.addEventListener('visibilitychange',()=>{ if(AC) document.hidden?AC.suspend():AC.resume(); clearKeys() });
+
+/* ---------- 画面 ---------- */
+const G=window.Globe; let scr='', on3d=false;
+function show(id){ scr=id; $$('.scr').forEach(e=>e.hidden=e.id!==id); document.body.dataset.scr=id; if(on3d) G.mode(id==='fly'?'fly':'menu',R&&R.F) }
+const say=(t,ms=2600)=>{ const e=$('#toast'); e.textContent=t; e.classList.add('on'); clearTimeout(say.t); say.t=setTimeout(()=>e.classList.remove('on'),ms) };
+let dlgClose=null;
+function dlg(html,{cls='',close=null}={}){ const d=$('#dlg'); d.className='sheet '+cls; $('#dlgBody').innerHTML=html; dlgClose=close; clearKeys(); if(!d.open) d.showModal(); d.scrollTop=0; const f=$('[data-main]',d)||$('button',d); if(f) f.focus({preventScroll:true}); return d }
+const shut=()=>{ dlgClose=null; if($('#dlg').open) $('#dlg').close(); if(scr==='fly'&&document.activeElement) document.activeElement.blur() };
+$('#dlg').addEventListener('cancel',e=>{ e.preventDefault(); const f=dlgClose; if(f){ FX.tap(); shut(); f() } });
+const starsT=n=>`<span class="stars" role="img" aria-label="星${n}つ">${[1,2,3].map(i=>`<i class="${i<=n?'on':''}">★</i>`).join('')}</span>`;
+const act=(id,f)=>{ const b=$('#'+id); if(b) b.onclick=()=>{ FX.tap(); f() } };
+
+const TOLD=['北極の世界配達局。局長が、トナカイのポロに分厚い指令書を手わたした。「今夜の荷物は、世界22の街あてだ。ただし、条件がある」','「プレゼントは、その街が<b>25日の0時から朝5時</b>のあいだに届けること。早ければ子どもはまだ起きているし、おそければ朝になってしまう」','局長は懐中時計をぱちんと閉じた。「地球は回っている。朝は、待ってくれないぞ。まずは練習からだ、ポロ」'];
+function story(pics,done){ let i=0; const go=()=>{ if(i>=pics.length){ shut(); return done() } const [im,t]=pics[i++]; dlg(`<img class="wide" src="img/${im}.webp" alt=""><p class="tell">${t}</p><div class="row"><button class="btn" id="sk">とばす</button><button class="btn main" id="nx" data-main>${i<pics.length?'つづき':'わかった'}</button></div>`,{cls:'story',close:done}); act('nx',go); act('sk',()=>{ shut(); done() }) }; go() }
+const real=STAGE.filter(s=>!s.free), unlocked=s=>s.free||s===real[0]||!!S.star[real[real.indexOf(s)-1].id]||!!S.star[s.id]||(s.final&&!!S.raced);
+function office(){ R=null; clearKeys(); show('office'); music('menu'); if(on3d){ G.setCities(Object.fromEntries(KS.map(k=>[k,'plain'])),''); G.setStars([]); G.path([]); G.ghost(null); G.band(0) } $('#labels').innerHTML=''; $('#toast').classList.remove('on');
+  $('#album').textContent=`絵はがき ${S.cards.length}/22`; const next=real.find(s=>unlocked(s)&&!S.star[s.id]);
+  $('#stages').innerHTML=[...real,STAGE[0]].map(s=>{ const u=unlocked(s); return `<button class="stage${s===next?' next':''}${u?'':' lock'}" data-id="${s.id}" aria-disabled="${!u}"><span class="no num">${s.free?'練習':real.indexOf(s)+1}</span><span class="st"><b>${s.n}</b><span>${u?s.sub:'前の任務に成功するとひらく'}</span></span>${s.free?'':starsT(S.star[s.id]||0)}</button>` }).join('');
+  $$('.stage').forEach(b=>b.onclick=()=>{ FX.tap(); const s=STAGE.find(x=>x.id===b.dataset.id); if(!unlocked(s)) return say(`先に「${real[real.indexOf(s)-1].n}」に成功しよう`); brief(s) }) }
+function brief(s){ dlg(`<div class="brief"><img src="img/kuma.webp" alt="局長"><div><p class="small">局長からの指令</p><h2>${s.n}</h2>${s.brief.map(t=>`<p>${t}</p>`).join('')}${s.free||s.race?'':`<p class="goal">成功の条件：${s.need===s.orders.length?`<b>${s.need}つすべて</b>に届ける`:`<b>${s.orders.length}${s.final?'の街':'つ'}のうち${s.must?nm(s.must)+'をふくむ':''}${s.need}${s.final?'の街':'つ'}</b>に届ける`}${s.seq?'':`。早すぎて子どもに${s.final?5:3}回見つかると中止`}</p>`}${s.race?'<p class="goal">成功の条件：3回のレースで<b>1回</b>勝つ</p>':''}</div></div><div class="row"><button class="btn" id="bk">もどる</button><button class="btn main" id="go" data-main>出発する</button></div>`,{close:()=>{}}); act('bk',shut); act('go',()=>{ shut(); s.race?race(s,0,[]):begin(s) }) }
+function album(){ dlg(`<h2>絵はがき ${S.cards.length}/22</h2><p>${S.cards.length?'街に届けると、その街のクリスマスのころの絵はがきがもらえる。':'まだ1枚もない。街にプレゼントを届けるか、「じゆう飛行」で街をたずねるともらえる。'}</p><div class="album">${KS.map(k=>S.cards.includes(k)?`<button class="pc" data-k="${k}"><img src="img/pc-${k}.webp" alt="" loading="lazy"><b>${nm(k)}</b></button>`:`<div class="pc no"><span>？</span><b>${merT(mer(k))}の街</b></div>`).join('')}</div><div class="row"><button class="btn main" id="bk" data-main>とじる</button></div>`,{cls:'big',close:()=>{}}); act('bk',shut); $$('.pc[data-k]').forEach(b=>b.onclick=()=>{ FX.tap(); postcard(b.dataset.k,album) }) }
+function postcard(k,back){ const c=CITY[k]; dlg(`<img class="wide" src="img/pc-${k}.webp" alt=""><h2>${nm(k)}</h2><p>${c[4]}</p><p class="small">北緯・南緯：${c[1]>=0?'北緯':'南緯'}${Math.abs(c[1]).toFixed(0)}度／標準時の経線：${merT(mer(k))}<br>${diff(k)}（夏時間は考えない）</p><div class="row"><button class="btn main" id="bk" data-main>とじる</button></div>`,{cls:'story',close:back}); act('bk',()=>{ shut(); back() }) }
+function menu(){ const fly=scr==='fly'; dlg(`<h2>${fly?'ひと休み中':'メニュー'}</h2><div class="col">${fly?`<button class="btn main" id="mR" data-main>飛行にもどる</button><button class="btn" id="mA">はじめからやり直す</button><button class="btn" id="mO">配達局へもどる</button>`:'<button class="btn main" id="mR" data-main>とじる</button>'}<button class="btn" id="mS" aria-pressed="${S.snd}">音 ${S.snd?'あり':'なし'}</button><button class="btn" id="mH">操作のしかた</button>${fly?'':'<button class="btn" id="mC">このゲームについて</button><button class="btn danger" id="mD">記録を消す</button>'}</div>`,{close:()=>{}}); act('mR',shut); act('mS',()=>{ setSnd(!S.snd); menu() }); act('mH',help); act('mC',about); act('mA',()=>{ const s=R.s,l=R.leg,w=R.wins; shut(); s.race?race(s,l,w):begin(s) }); act('mO',()=>{ shut(); office() }); act('mD',()=>{ dlg('<h2>記録を消しますか？</h2><p>星と絵はがきが、すべて消えます。元にはもどせません。</p><div class="row"><button class="btn" id="n" data-main>やめる</button><button class="btn danger" id="y">消す</button></div>',{close:menu}); act('n',menu); act('y',()=>{ S={ star:{},best:{},cards:[],seen:true,end:false,snd:S.snd }; save(); shut(); office(); say('記録を消しました') }) }) }
+function help(){ dlg(`<h2>操作のしかた</h2><dl class="help"><dt>届け先を選ぶ</dt><dd>画面下の街の名前を押すと、そりがその街へ向かう。届けたら、次の街を自分で選ぶ</dd><dt>曲がる</dt><dd>左右のボタン、← → キー、または地球を横になぞる</dd><dt>ターボ</dt><dd>押しているあいだ速くなる（スペースキー）。星を拾うと力がたまる</dd><dt>待つ</dt><dd>押しているあいだ止まり、時間が5倍の速さで進む（↓キー）</dd><dt>届ける</dt><dd>街に着いたら「届ける」（Enterキー）。早すぎると子どもに見つかり、30点へる。3回（最後の任務は5回）見つかると中止</dd><dt>雷雲</dt><dd>ぶつかると、少しのあいだおそくなる</dd></dl><div class="row"><button class="btn main" id="bk" data-main>もどる</button></div>`,{close:menu}); act('bk',menu) }
+function about(){ dlg(`<h2>このゲームについて</h2><p>時差は、街ごとの「標準時の経線」で計算しています。<b>夏時間は考えていません</b>。シドニーやオークランドは、実際の12月は夏時間のため、時刻が1時間進んでいます。</p><p>1秒で5分進む時計に合わせて、そりの速さと風の強さは大げさにしてあります。風は緯度ごとの平均的な向きで、実際は季節や高さで変わります。都市の目印や雲も、本物よりずっと大きくかいています。</p><p>記録はこの端末の中だけに保存され、外へは送られません。</p><p class="small">地図：Natural Earth（パブリックドメイン）／絵：AIで生成／音楽：きよしこの夜・ジングルベル・ひいらぎかざろう（自作編曲）／3D：three.js（MIT）<br>制作：H.M Works</p><div class="row"><button class="btn main" id="bk" data-main>もどる</button></div>`,{close:menu}); act('bk',menu) }
+
+/* ---------- 飛行 ---------- */
+let R=null; const K={}; const clearKeys=()=>{ for(const k in K) K[k]=0; $$('.ctl').forEach(b=>b.classList.remove('on')) };
+const st=o=>Sim.state(R.F.T,mer(o.k),o.d);
+const vis=o=>R.s.free?'plain':o.r==='done'?'done':o.r==='lost'?'late':R.s.hint?st(o):'plain';
+function begin(s){ R={ s,F:Sim.make(...s.start,null,s.utc),O:s.orders.map(([k,d,from,go])=>({ k,d,from,go,r:'',s:Math.random() })).sort((a,b)=>s.final?a.s-b.s:0),to:'',plan:1,via:[],pts:0,miss:0,got:0,dock:null,left:null,stars:{},trail:[],tt:0,t:0,c:150 }; R.F.wm=s.wind??1; start(); s.seq?leg():(wideMap(!s.free&&!s.hint||s.id==='s4'),hud(true)) }
+// 風の任務：1便ずつ、通る緯度を選ぶ
+const LANES=k=>{ const s=CITY[k][1]<0; return s?[['南回り','南緯45度',-45],['まっすぐ','いちばん短い道',null],['北回り','南緯15度',-15]]:[['北回り','北緯45度',45],['まっすぐ','いちばん短い道',null],['南回り','北緯15度',15]] };
+function lane(o,la){ const [,a,b]=CITY[o.from]; let d=CITY[o.k][2]-b; d-=360*Math.round(d/360); return la===null?[]:[.2,.5,.8].map(u=>Sim.vec(la,b+d*u)) }
+function leg(){ const o=R.O.find(x=>!x.r); if(!o) return; const c=CITY[o.from]; R.F=Sim.make(c[1],c[2],POS[o.k],o.go); R.F.wm=2; R.to=o.k; R.plan=2; R.via=[]; R.trail=[]; R.dock=null; R.left=null; let d=CITY[o.k][2]-c[2]; d-=360*Math.round(d/360); R.c=c[2]+d/2; if(on3d){ G.setStars([]); G.mode('fly',R.F) } wideMap(true); labels(); orders(); hud(true) }
+function pickLane(la){ const o=R.O.find(x=>x.k===R.to); if(!o||R.plan!==2) return; R.via=lane(o,la); R.plan=0; if(R.via[0]) R.F.f=Sim.toward(R.F.p,R.via[0]); wideMap(false); orders(); hud(true) }
+function race(s,leg,wins){ const l=s.legs[leg],[,a0,o0]=CITY[l.from],[,a1,o1]=CITY[l.to]; let d=o1-o0; d-=360*Math.round(d/360); const pt=u=>Sim.vec(a0+(a1-a0)*u,o0+d*u), L=[0]; let q=pt(0); for(let i=1;i<=240;i++){ const r=pt(i/240); L.push(L[i-1]+Sim.dist(q,r)); q=r }
+  const at=x=>{ if(x>=L[240]) return pt(1); let i=1; while(L[i]<x) i++; return pt((i-1+(x-L[i-1])/(L[i]-L[i-1]))/240) };
+  R={ s,leg,wins,F:Sim.make(a0,o0,at(6),l.utc),O:[{ k:l.to,d:25,r:'' }],to:l.to,from:l.from,pts:0,miss:0,got:0,dock:null,stars:{},trail:[],gt:[],tt:0,t:0,c:o0+d/2,ghost:at,len:L[240],gx:0,line:[...Array(61)].map((_,i)=>pt(i/60)),count:3 }; R.F.wm=0; start(); if(on3d){ G.setStars([]); G.path(s.thread||leg===0?thread():[]); G.setCities({ [l.from]:'done',[l.to]:'plain' },l.to) } say(`${nm(l.from)}から${nm(l.to)}へ。${s.thread||leg===0?'光る点が、いちばん近い道':'光る点はもうない。地球儀の糸を思い出そう'}`,3400) }
+const thread=()=>[...Array(56)].map((_,i)=>Sim.slerp(POS[R.from],POS[R.to],(i+1)/57));
+function start(){ clearKeys(); show('fly'); music(R.s.final?'final':'fly'); wideMap(false); $('#card').className=''; if(on3d){ G.band(R.s.hint||R.s.final||R.s.id==='s4'?1:0); G.path([]); G.ghost(null) } if(R.s.final||R.s.id==='s4') R.s.hint=1; $('#mapBox').dataset.w=''; $('#cW').hidden=!!R.s.race; $('#cB').hidden=!!(R.s.race||R.s.seq); labels(); orders(); hud(true) }
+function route(){ const o=R.O.find(x=>x.k===R.to); if(R.s.race||R.s.seq) return; if(!o){ if(on3d) G.setStars([]); return } if(!R.stars[o.k]){ const d=Sim.dist(R.F.p,POS[o.k]),n=Math.min(7,Math.max(2,Math.round(d/9))), side=Sim.norm(Sim.cross(R.F.p,POS[o.k])); R.stars[o.k]=[...Array(n)].map((_,i)=>Sim.norm(Sim.mix(Sim.slerp(R.F.p,POS[o.k],(i+1)/(n+1)),1,side,Math.sin((i+1)*1.35)*.075))) } if(on3d) G.setStars(R.stars[o.k]) }
+function aim(k){ if(!R||R.to===k&&!R.dock) return; const o=R.O.find(x=>x.k===k); if(!o||o.r||R.s.seq) return; if(R.plan){ R.plan=0; wideMap(false); R.F.f=Sim.toward(R.F.p,POS[k]) } R.to=k; if(R.dock&&R.dock.k!==k){ R.left=R.dock.k; R.dock=null } route(); orders(); hud(true) }
+function labels(){ $('#labels').innerHTML=R.O.map(o=>`<span data-k="${o.k}">${nm(o.k)}</span>`).join('') }
+const icon={ done:'✓',late:'×',ok:'●',early:'○',plain:'' };
+function orders(){ const box=$('#orders'); if(R.s.race){ box.innerHTML=''; return } if(R.s.seq){ const o=R.O.find(x=>x.k===R.to); box.innerHTML=R.plan===2&&o?LANES(o.from).map((l,i)=>`<button class="ord lane l${i}" data-i="${i}"><b>${l[0]}</b><span>${l[1]}</span></button>`).join(''):''; $$('.lane').forEach(b=>b.onclick=()=>{ FX.tap(); pickLane(LANES(o.from)[b.dataset.i][2]) }); if(on3d) paint(); return } const L=R.O.filter(o=>R.s.free||!o.r); box.classList.toggle('grid',!!(R.plan&&L.length>8)); box.innerHTML=L.map(o=>`<button class="ord" data-k="${o.k}" aria-pressed="${o.k===R.to}"><b>${nm(o.k)}</b><span class="num"></span></button>`).join(''); $$('.ord').forEach(b=>b.onclick=()=>{ FX.tap(); aim(b.dataset.k) }); const a=$('.ord[aria-pressed=true]'); if(a) box.scrollLeft=a.offsetLeft-box.clientWidth/2+a.offsetWidth/2; if(on3d) paint(); chips() }
+const paint=()=>G.setCities(Object.fromEntries(R.O.map(o=>[o.k,vis(o)])),R.to);
+const left=o=>{ const h=Sim.local(R.F.T,mer(o.k))-(o.d-24)*24; return h<0?`0時まで${hm(-h)}`:h<5?`朝まで${hm(5-h)}`:'もう朝' };
+function chips(){ $$('.ord[data-k]').forEach(b=>{ const o=R.O.find(x=>x.k===b.dataset.k), v=vis(o); b.dataset.v=v; $('span',b).textContent=R.s.free?merT(mer(o.k)):R.s.hint?`${icon[v]} ${left(o)}`:merT(mer(o.k)) }) }
+function hud(force){ const F=R.F, now=performance.now(); if(!force&&now-(hud.t||0)<120) return; hud.t=now; const s=R.s,o=R.O.find(x=>x.k===R.to),j=Sim.local(F.T,135),[la,lo]=Sim.ll(F.p);
+  $('#ckT').textContent=s.free?Sim.clock(j):when(j); $('#under').textContent=s.hint&&!s.race?`そりの真下 ${s.free?Sim.clock(F.T+Math.round(lo/15)):when(F.T+Math.round(lo/15))}`:s.race?`幽霊そり あと${Math.max(0,Math.round(R.len-R.gx))}度`:'';
+  let h=''; const dis=o?Sim.dist(F.p,POS[o.k]):0;
+  if(s.race) h=`<b>${nm(o.k)}</b>まで、いちばん近い道であと<b class="num">${Math.round(dis)}度</b>`;
+  else if(R.plan===2) h=`${R.O.indexOf(o)+1}便目：<b>${nm(o.from)}</b>から<b>${nm(o.k)}</b>へ。<b>${left(o)}</b>。どの道を通る？`;
+  else if(R.plan&&s.seq) h='次の便の準備中……'; else if(R.plan) h=s.free?'行きたい街を選ぼう':'<b>作戦の時間</b>（時計は止まっている）。'+(R.O.some(x=>x.r)?'次':'最初')+'の届け先を選ぼう';
+  else if(R.dock){ const l=Sim.local(F.T,mer(R.dock.k)),v=st(R.dock); h=s.free?`<b>${nm(R.dock.k)}</b>に着いた。ここの時刻は<b class="num">${Sim.clock(l)}</b>`:s.hint?`<b>${nm(R.dock.k)}</b>は今、<b class="num">${when(l)}</b>。${v==='early'?`${R.dock.d}日0時まで、あと${hm(-(l-(R.dock.d-24)*24))}。「待つ」で進めよう`:v==='ok'?'今なら届けられる！':'もう朝になっている'}`:`<b>${nm(R.dock.k)}</b>（${merT(mer(R.dock.k))}）に着いた。日本は${when(j)}。ここは今、25日の0時から5時？` }
+  else if(!o||o.r) h='<b>次はどこへ？</b> 届け先を選ぼう'; else { const e=(dis/Sim.BASE)*Sim.RATE; h=`<b>${nm(o.k)}</b>へ ${s.free?'':`${o.d}日 0時〜5時に届ける。`}${s.seq?'':`着くまで約<b class="num">${hm(e)}</b>`}` }
+  if($('#info').innerHTML!==h) $('#info').innerHTML=h; const d=$('#drop'); const want=!!R.dock; if(d.hidden===want) d.hidden=!want; const hide=R.hide>R.t; d.textContent=s.free?'絵はがきをもらう':hide?`かくれ中 ${Math.ceil(R.hide-R.t)}`:'届ける'; d.classList.toggle('dim',hide); $('#en i').style.width=F.en+'%'; chips(); if(on3d&&!s.race) paint() }
+function inputs(){ const t=(K.R?1:0)-(K.L?1:0); return { turn:t||K.drag||0,boost:!!K.B&&!R.s.race&&!R.s.seq,wait:!!K.W&&!R.s.race,wind:R.s.race?0:R.s.wind??1,target:R.s.race?null:(R.O.find(o=>o.k===R.to&&(!o.r||R.s.free))?R.via&&R.via[0]||POS[R.to]:null) } }
+function tick(dt){ const F=R.F,s=R.s; if(R.over||R.plan) return; R.t+=dt; if(R.via&&R.via[0]&&Sim.dist(F.p,R.via[0])<5) R.via.shift(); if(R.count>0){ R.count-=dt; F.v=0; if(R.count<=0) say('スタート！',900); else return }
+  const I=inputs();
+  if(R.dock){ if(I.turn){ R.left=R.dock.k; R.dock=null; hud(true) } else { const T=F.T; Sim.step(F,dt,{ wait:true }); F.T=T+dt*Sim.RATE*(I.wait?Sim.WAIT:1) } }
+  if(!R.dock){ const a=Sim.ll(F.p)[1]; const b0=F.boosting; Sim.step(F,dt,I); if(F.boosting&&!b0) FX.boost(); const b=Sim.ll(F.p)[1];
+    if(Math.abs(a-b)>180&&!s.race){ const e=a>0; R.lineN=(R.lineN||0)+1; FX.line(); say(e?'日付変更線を東へこえた。日付が1日もどる':'日付変更線を西へこえた。日付が1日進む',3600) }
+    if(on3d&&!s.race&&!s.seq){ const n=G.take(F.p,1.7); if(n){ R.stars[R.to]=(R.stars[R.to]||[]).filter(p=>Sim.dist(p,F.p)>=1.7); for(let i=0;i<n;i++) FX.star(R.got++); R.pts+=10*n; F.en=Math.min(100,F.en+14*n) } if(!F.slow&&R.t-(R.hitT??-9)>4&&G.storm(F.p,2.1)){ F.slow=2.5; R.hitT=R.t; FX.storm(); G.shake(.09); G.fromSled(); say('雷雲にぶつかった！ しばらくおそくなる',1800) } } }
+  R.tt+=dt; if(R.tt>.12){ R.tt=0; R.trail.push(Sim.ll(F.p)); if(R.trail.length>900) R.trail.splice(0,200) }
+  if(s.race){ R.gx+=Sim.BASE*dt; const p=R.ghost(R.gx),q=R.ghost(R.gx+1); if(on3d) G.ghost(p,Sim.dist(p,q)>.05?Sim.toward(p,q):F.f); const me=Sim.dist(F.p,POS[R.to])<1.6,gh=R.gx>=R.len-1.6; if(me||gh) return raceEnd(me); return }
+  if(R.left&&Sim.dist(F.p,POS[R.left])>3) R.left=null;
+  if(!R.dock){ const o=R.O.find(x=>(!s.seq||x.k===R.to)&&(!x.r||s.free)&&x.k!==R.left&&Sim.dist(F.p,POS[x.k])<(x.k===R.to?1.5:.9)); if(o){ R.dock=o; if(R.to!==o.k){ R.to=o.k; orders() } FX.arrive(); hud(true) } }
+  if(s.free) return;
+  if(s.seq){ const o=R.O.find(x=>x.k===R.to); if(o&&!o.r&&st(o)==='late'){ R.miss++; FX.ng(); R.dock=null; R.plan=1; const r=R; if(R.miss>=LIM()){ o.r='lost'; o.T=F.T; R.over=1; R.caught=1; setTimeout(finish,2200,R) } else setTimeout(()=>{ if(r===R&&scr==='fly') leg() },2600); say(`間に合わなかった。${nm(o.k)}は朝。向かい風だったようだ。${R.miss<LIM()?'道を選び直そう':''}`,3600); hud(true); return } }
+  else if(s.hint) for(const o of R.O) if(!o.r&&st(o)==='late'){ o.r='lost'; o.T=F.T; FX.ng(); say(`${nm(o.k)}は朝になってしまった`,3600); if(R.dock===o) R.dock=null; next() }
+  if(!R.O.some(o=>!o.r&&st(o)!=='late')){ R.over=1; setTimeout(finish,1500,R) } }
+function next(){ const o=R.O.find(x=>x.k===R.to); if(R.s.seq&&o&&o.r&&R.O.some(x=>!x.r)){ const r=R; R.plan=1; return setTimeout(()=>{ if(r===R&&scr==='fly') leg() },1900) } if(o&&o.r){ R.to=''; route(); if(R.s.final&&R.O.some(x=>!x.r&&st(x)!=='late')) R.plan=1 } orders(); labels(); hud(true) }
+function gain(k){ if(!S.cards.includes(k)){ S.cards.push(k); save(); return true } return false }
+function pop(k){ const c=$('#card'); $('img',c).src=`img/pc-${k}.webp`; $('b',c).textContent=`${nm(k)}の絵はがき`; c.className='on'; clearTimeout(pop.t); pop.t=setTimeout(()=>c.className='',3200) }
+function deliver(){ const o=R&&R.dock; if(!o||R.over||R.hide>R.t||$('#dlg').open) return; const s=R.s,F=R.F;
+  if(s.free){ gain(o.k); R.left=o.k; R.dock=null; hud(true); return postcard(o.k,()=>{}) }
+  const v=st(o), at=Sim.local(F.T,mer(o.k)); FX.drop();
+  if(v==='ok'){ o.r='done'; o.T=F.T; R.pts+=100; R.left=o.k; R.dock=null; if(on3d) G.drop(o.k,true); FX.ok(); if(gain(o.k)) pop(o.k); say(`${nm(o.k)}に届けた！ 現地は${when(at)}`); next() }
+  else if(v==='early'){ if(on3d) G.drop(o.k,false); R.miss++; R.pts=Math.max(0,R.pts-30); R.hide=R.t+5; FX.ng(); say(`早すぎた！ ${nm(o.k)}は、まだ${when(at)}。子どもに見つかった（${R.miss}回目。${LIM()}回で中止）`,4200); if(R.miss>=LIM()){ R.over=1; R.caught=1; setTimeout(finish,2600,R) } }
+  else { o.r='lost'; o.T=F.T; o.late=1; R.miss++; R.left=o.k; R.dock=null; if(on3d) G.drop(o.k,false); FX.ng(); say(`おそかった……。${nm(o.k)}は、もう${when(at)}`,4200); next() } }
+const LIM=()=>R.s.final?5:R.s.seq?2:3;
+function rate(){ if(R.caught) return 0; const s=R.s,n=R.O.filter(o=>o.r==='done').length; if(s.final) return n<12?0:n<17?1:n<21?2:3; if(s.must&&!R.O.some(o=>o.k===s.must&&o.r==='done')) return 0; const all=R.O.filter(o=>o.k!==s.decoy).length; return n<s.need?0:n<all?1:R.miss?2:3 }
+function finish(r){ if(r!==R||scr!=='fly') return; const s=R.s,n=R.O.filter(o=>o.r==='done').length,g=rate(); if(g>(S.star[s.id]||0)) S.star[s.id]=g; const nb=R.pts>(S.best[s.id]||0); if(nb) S.best[s.id]=R.pts; save(); g?FX.win():FX.ng();
+  const rows=s.final?'':`<ul class="log">${R.O.map(o=>`<li class="${o.r==='done'?'y':'x'}"><b>${o.r==='done'?'✓':o.k===s.decoy&&!o.late?'見送り':'×'} ${nm(o.k)}</b><span>${o.r==='done'?`現地 ${when(Sim.local(o.T,mer(o.k)))} に届けた`:o.k===s.decoy&&!o.late?'はじめから朝だった。見送って正解':R.caught&&!o.r?'中止になったので、届けていない':'朝になって、届けられなかった'}<br>${diff(o.k)}</span></li>`).join('')}</ul>`;
+  const nx=real[real.indexOf(s)+1];
+  dlg(`<p class="small">${s.n}</p><h2 class="res">${g?`${n}${n<10?'つ':''}の街に届けた！`:R.caught?(s.seq?'2回間に合わず、配達は中止':'見つかりすぎて、配達は中止'):n<s.need?`届けたのは${n}つ。あと${s.need-n}つで成功`:`${nm(s.must)}に届かなかった`}</h2><div class="score">${starsT(g)}<b class="num">${R.pts}点</b>${nb&&R.pts?'<span class="new">自己最高</span>':''}</div>${g?`<div class="learn"><h3>${s.learn[0]}</h3><p>${s.learn[1]}</p></div>`:`<div class="learn"><h3>局長のひとこと</h3><p>${{s1:'地球は西から東へ回る。東の街から順に、日付が変わっていくぞ。',s2:'西の街ほど、夜は長く残っている。先に朝になる、東の街から向かおう。',s3:'行き先は東か、西か。東へは偏西風、西へは貿易風。それぞれ、どの緯度でふいていたかな？',s4:'ホノルルは24日のうちに届ける街。先に朝になるのは、どちらかな？',s6:'夜といっしょに、東から西へ。遠くへもどるより、次の街へ進もう。'}[s.id]}</p></div>`}${rows}<div class="row"><button class="btn" id="bk">配達局へもどる</button>${g&&nx?`<button class="btn" id="ag">もう一度</button><button class="btn main" id="nx" data-main>次の指令へ</button>`:g&&s.final?'<button class="btn main" id="ed" data-main>朝の海へ</button>':'<button class="btn main" id="ag" data-main>もう一度</button>'}</div>`,{cls:'big',close:office}); act('bk',()=>{ shut(); office() }); act('ag',()=>{ shut(); begin(s) }); act('nx',()=>{ shut(); office(); brief(nx) }); act('ed',ending) }
+function raceEnd(me){ R.over=1; const s=R.s; me?FX.win():FX.ng(); const wins=[...R.wins.slice(0,R.leg),me],lastL=R.leg===2,r=R,gd=Math.round(R.len),bd=Math.round(Sim.dist(POS[R.from],POS[R.to])); setTimeout(()=>{ if(r!==R||scr!=='fly') return; const n=wins.filter(Boolean).length; if(lastL&&n>(S.star.s5||0)){ S.star.s5=n; } if(lastL) S.raced=1; if(me) gain(R.to); save();
+  const starRow=n?starsT(n):''; dlg(`<p class="small">レース ${R.leg+1}/3　${nm(R.from)} → ${nm(R.to)}</p><h2 class="res">${me?'幽霊そりに勝った！':'幽霊そりが先に着いた'}</h2><canvas id="rm" role="img" aria-label="2つのそりが飛んだ道"></canvas><p class="key"><span><i class="k1"></i>きみの道</span><span><i class="k2"></i>幽霊そりの道</span><span><i class="k3"></i>いちばん近い道</span></p><p>地図の上でまっすぐな道は<b>${gd}度ぶん</b>、いちばん近い道は<b>${bd}度ぶん</b>の長さ。${me?'':`近い道は、${CITY[R.from][1]>0?'北':'南'}へふくらんでいる。`}</p>${lastL?`<div class="score">${starRow}<b>${n}勝${3-n}敗</b></div>${n?'':'<p>勝てなくても、次の指令へ進める。近い道は、地図の白い点線だ。</p>'}${n?`<div class="learn"><h3>${s.learn[0]}</h3><p>${s.learn[1]}</p></div>`:''}`:''}<div class="row">${lastL?`<button class="btn" id="bk">配達局へもどる</button><button class="btn ${n?'':'main'}" id="ag">もう一度</button><button class="btn ${n?'main':''}" id="nx" ${n?'data-main':''}>次の指令へ</button>`:`${me?'':'<button class="btn" id="th">近い道を見ながらもう一度</button>'}<button class="btn main" id="nl" data-main>次のレースへ</button>`}</div>`,{cls:'big',close:office});
+  drawMap($('#rm'),{ c:R.c,race:1 }); act('bk',()=>{ shut(); office() }); act('ag',()=>{ shut(); s.thread=0; race(s,0,[]) }); act('nl',()=>{ shut(); s.thread=0; race(s,r.leg+1,wins) }); act('th',()=>{ shut(); s.thread=1; race(s,r.leg,r.wins) }); act('nx',()=>{ shut(); office(); brief(real[5]) }) },900) }
+function ending(){ S.end=true; save(); music('menu'); story([['story2','朝日が、海の向こうからのぼってきた。空っぽの袋をのせて、ポロはゆっくりと息をはく。'],['story2','どこかの街が朝をむかえるとき、どこかの街はまだ夜の中にいる。だから世界のどこかで、いつもだれかが、明日を待っている。<br><b>メリークリスマス。いい冬休みを！</b>']],office) }
+
+/* ---------- 地図 ---------- */
+let base=null; function mkBase(im){ const c=document.createElement('canvas'); c.width=720; c.height=360; const x=c.getContext('2d',{ willReadFrequently:true }); x.drawImage(im,0,0,720,360); const d=x.getImageData(0,0,720,360),a=d.data; for(let i=0;i<a.length;i+=4){ const l=a[i]>128,g=a[i+1]; const q=l?(g>200?[244,241,230]:g>70&&g<160?[236,203,140]:[150,196,150]):[60,120,140]; a[i]=q[0]; a[i+1]=q[1]; a[i+2]=q[2] } x.putImageData(d,0,0); base=c }
+const nc=document.createElement('canvas'); nc.width=90; nc.height=45;
+function drawMap(cv,o={}){ const w=cv.clientWidth,h=Math.round(w/2),r=Math.min(2,devicePixelRatio||1); if(!w) return; if(cv.width!==Math.round(w*r)){ cv.width=w*r; cv.height=h*r } cv.style.height=h+'px'; const x=cv.getContext('2d'); x.setTransform(r,0,0,r,0,0); const F=R.F,s=R.s,c=o.c??R.c, X=lo=>((((lo-c+180)%360)+360)%360)/360*w, Y=la=>(90-la)/180*h, big=w>420;
+  const off=X(-180); if(base) for(const k of [-1,0]) x.drawImage(base,off+k*w,0,w,h);
+  if(!o.race||s.race){ const n=nc.getContext('2d'),d=n.createImageData(90,45),su=Sim.sun(F.T); for(let j=0;j<45;j++) for(let i=0;i<90;i++){ const v=Sim.dot(Sim.vec(90-(j+.5)*4,c-180+(i+.5)*4),su),q=(j*90+i)*4; d.data[q]=16; d.data[q+1]=22; d.data[q+2]=70; d.data[q+3]=150*Math.max(0,Math.min(1,.5-v*4)) } n.putImageData(d,0,0); x.imageSmoothingEnabled=true; x.drawImage(nc,0,0,w,h) }
+  const span=(a,b,f)=>{ const p=X(a),q=(b-a)/360*w; x.fillStyle=f; x.fillRect(p,0,q,h); if(p+q>w) x.fillRect(p-w,0,q,h) }; if(s.hint&&!s.free&&!s.race){ const m=-15*F.T; span(m,m+75,'rgba(190,150,255,.34)'); x.fillStyle='#ffd27a'; x.fillRect(X(m)-1,0,2,h) }
+  x.strokeStyle='rgba(255,255,255,.28)'; x.lineWidth=1; x.beginPath(); for(let l=-180;l<180;l+=big?15:45){ x.moveTo(X(l),0); x.lineTo(X(l),h) } x.moveTo(0,h/2); x.lineTo(w,h/2); x.stroke(); x.strokeStyle='#ff8a70'; x.lineWidth=2; x.setLineDash([5,4]); x.beginPath(); x.moveTo(X(180),0); x.lineTo(X(180),h); x.stroke(); x.setLineDash([]);
+  if(s.wind===2){ x.strokeStyle='#fff'; x.lineWidth=big?3:2; for(const [la,di] of [[15,-1],[-15,-1],[45,1],[-45,1]]) for(let i=0;i<4;i++){ const px=((i+.5)/4*w+di*(performance.now()/90%(w/4))+w)%w,py=Y(la),q=big?22:12; x.beginPath(); x.moveTo(px-di*q,py); x.lineTo(px+di*q,py); x.moveTo(px+di*(q-6),py-5); x.lineTo(px+di*q,py); x.lineTo(px+di*(q-6),py+5); x.stroke() } }
+  const poly=(L,col,wd,ds=[])=>{ x.strokeStyle=col; x.lineWidth=wd; x.setLineDash(ds); x.beginPath(); let p0=null; for(const [la,lo] of L){ const p=X(lo); p0===null||Math.abs(p-p0)>w/2?x.moveTo(p,Y(la)):x.lineTo(p,Y(la)); p0=p } x.stroke(); x.setLineDash([]) };
+  if(R.plan===2){ const q=R.O.find(z=>z.k===R.to); if(q) LANES(q.from).forEach((l,i)=>{ const v=l[2]===null?[...Array(20)].map((_,j)=>Sim.slerp(POS[q.from],POS[q.k],(j+1)/21)):lane(q,l[2]); poly([POS[q.from],...v,POS[q.k]].map(Sim.ll),['#ff9a80','#ffffff','#ffcf6b'][i],3,[7,4]) }) }
+  if(s.race){ poly(R.line.map(Sim.ll),'#a9d8c6',2.5,[2,5]); if(o.race){ poly([...Array(61)].map((_,i)=>Sim.ll(Sim.slerp(POS[R.from],POS[R.to],i/60))),'#fff',2,[7,5]) } } poly(R.trail.slice(s.race?0:-90),'#ffcf6b',o.race?4:2.5);
+  x.textAlign='center'; x.font='700 14px "BIZ UDPGothic",sans-serif'; const col={ done:'#7fd6a4',late:'#8a8ea6',ok:'#ffcf6b',early:'#c9d3f5',plain:'#ff8a70' }; const used=[],cs=s.race?[{ k:R.from,r:'done' },...R.O]:R.O; for(const q of cs){ const v=s.race?'plain':vis(q),px=X(CITY[q.k][2]),py=Y(CITY[q.k][1]),on=q.k===R.to&&!q.r; x.fillStyle=col[v]; x.strokeStyle='#101c44'; x.lineWidth=2; x.beginPath(); x.arc(px,py,on?6:4,0,7); x.stroke(); x.fill(); if((big&&R.O.length<8)||(on&&big)||s.race||(R.plan===2&&on)){ const tw=x.measureText(nm(q.k)).width/2+3,tx=Math.max(tw,Math.min(w-tw,px)); let ty=py<26?py+20:py-10; if(used.some(u=>Math.abs(u[0]-tx)<u[2]+tw&&Math.abs(u[1]-ty)<16)) ty=py+20; used.push([tx,ty,tw]); x.lineWidth=4; x.strokeText(nm(q.k),tx,ty); x.fillStyle='#fff'; x.fillText(nm(q.k),tx,ty) } }
+  if(o.race) return; const [la,lo]=Sim.ll(F.p),e=Sim.dot(F.f,Sim.east(F.p)),n=F.f[1]/Math.max(.2,Math.cos(la*Sim.D)); x.save(); x.translate(X(lo),Y(la)); x.rotate(Math.atan2(-n,e)); x.fillStyle='#ff5a45'; x.strokeStyle='#fff'; x.lineWidth=2; x.beginPath(); x.moveTo(10,0); x.lineTo(-7,-7); x.lineTo(-3,0); x.lineTo(-7,7); x.closePath(); x.stroke(); x.fill(); x.restore();
+  if(s.race){ const [a,b]=Sim.ll(R.ghost(R.gx)); x.fillStyle='#a9d8c6'; x.beginPath(); x.arc(X(b),Y(a),6,0,7); x.stroke(); x.fill() } }
+function wideMap(v){ $('#mapBox').classList.toggle('wide',v); $('#mapBtn').setAttribute('aria-pressed',v); $('#mapBtn').textContent=v?'小さい地図':'大きい地図' }
+
+/* ---------- 操作 ---------- */
+const hold=(id,k)=>{ const b=$(id); const off=()=>{ K[k]=0; b.classList.remove('on') }; b.addEventListener('pointerdown',e=>{ e.preventDefault(); audioOn(); K[k]=1; b.classList.add('on'); try{ b.setPointerCapture(e.pointerId) }catch(_){} }); for(const v of ['pointerup','pointercancel','lostpointercapture']) b.addEventListener(v,off); b.addEventListener('contextmenu',e=>e.preventDefault()); b.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); e.stopPropagation(); K[k]=1; b.classList.add('on') } }); b.addEventListener('keyup',e=>{ if(e.key==='Enter'||e.key===' '){ e.stopPropagation(); off() } }); b.addEventListener('blur',off) };
+hold('#cL','L'); hold('#cR','R'); hold('#cW','W'); hold('#cB','B');
+const KM={ ArrowLeft:'L',a:'L',ArrowRight:'R',d:'R',' ':'B',ArrowUp:'B',w:'B',ArrowDown:'W',s:'W' };
+addEventListener('keydown',e=>{ if(scr!=='fly'||$('#dlg').open||e.ctrlKey||e.metaKey||e.altKey) return; if(e.key==='Escape'){ e.preventDefault(); return menu() } const btn=e.target.closest&&e.target.closest('button'); if((e.key===' '||e.key==='Enter')&&btn&&btn.matches(':focus-visible')&&btn.id!=='drop'&&!(btn.classList.contains('ord')&&!R.plan&&R.dock)) return; if(e.key==='Enter'){ if(!e.repeat&&R&&R.dock){ e.preventDefault(); deliver() } return } const k=KM[e.key]; if(k){ e.preventDefault(); K[k]=1 } });
+addEventListener('keyup',e=>{ const k=KM[e.key]; if(k){ K[k]=0; if(scr==='fly'&&e.key===' '&&!$('#dlg').open) e.preventDefault() } }); addEventListener('blur',clearKeys);
+let dx0=null; const cvE=$('#cv'); cvE.addEventListener('pointerdown',e=>{ if(scr!=='fly') return; dx0=e.clientX; try{ cvE.setPointerCapture(e.pointerId) }catch(_){} }); cvE.addEventListener('pointermove',e=>{ if(dx0!==null){ const d=(e.clientX-dx0)/70; K.drag=Math.abs(d)<.12?0:Math.max(-1,Math.min(1,d)) } }); for(const v of ['pointerup','pointercancel','lostpointercapture']) cvE.addEventListener(v,()=>{ dx0=null; K.drag=0 });
+$('#drop').onclick=deliver; $('#mapBtn').onclick=()=>{ FX.tap(); wideMap(!$('#mapBox').classList.contains('wide')) }; $('#album').onclick=()=>{ FX.tap(); album() }; $$('.menuBtn').forEach(b=>b.onclick=()=>{ FX.tap(); menu() }); addEventListener('pointerdown',audioOn); addEventListener('click',e=>{ if(e.detail&&scr==='fly'&&!$('#dlg').open&&document.activeElement) document.activeElement.blur() }); addEventListener('keydown',audioOn);
+$('#start').onclick=()=>{ audioOn(); FX.tap(); if(S.seen) return office(); story(TOLD.map(t=>['story1',t]),()=>{ S.seen=true; save(); office() }) };
+
+/* ---------- 毎フレーム ---------- */
+const idle={ p:Sim.vec(0,0),f:[0,1,0],T:12,v:0,turn:0 }; let lt=0,mt=0;
+function place(){ for(const e of $$('#labels span')){ const o=R.O.find(x=>x.k===e.dataset.k),a=o&&(!o.r||R.s.free)&&(R.O.length<9||o.k===R.to||Sim.dist(R.F.p,POS[o.k])<26)?G.at(o.k):null; const v=a&&a.v&&a.x>30&&a.x<innerWidth-30&&a.y>70&&a.y<innerHeight-190; e.style.opacity=v?1:0; e.className=o&&o.k===R.to?'to':''; if(v) e.style.transform=`translate(${a.x.toFixed(1)}px,${a.y.toFixed(1)}px) translate(-50%,-100%)` } }
+const GAME=window.GAME={ speed:1,get R(){ return R },get S(){ return S },K,office,begin,race,aim,deliver,STAGE,CITY,Sim,get scr(){ return scr } };
+function frame(now){ requestAnimationFrame(frame); const raw=(now-lt)/1000,dt=Math.min(.05,Math.max(0,raw)); lt=now; const play=scr==='fly'&&R&&!$('#dlg').open&&!document.hidden;
+  if(play){ let left=dt*GAME.speed; while(left>1e-6&&R){ const d=Math.min(.05,left); tick(d); left-=d } if(R&&scr==='fly') hud() } else idle.T+=dt*.35;
+  Sim.narrow=innerWidth<innerHeight; if(on3d&&scr!=='title'){ const F=R&&scr==='fly'?R.F:idle; F.docked=!!(R&&R.dock); if(!play&&scr==='fly') F.boosting=false; G.update(F,dt,now/1000,Sim); if(R&&scr==='fly') place(); G.perf(raw) }
+  if(R&&scr==='fly'&&now-mt>60){ mt=now; drawMap($('#mm')) } }
+(async()=>{ const im=new Image(); await new Promise(r=>{ im.onload=im.onerror=r; im.src=IMG.earth }); if(im.width) mkBase(im);
+  try{ if(/no3d/.test(location.search)) throw 0; await G.init($('#cv'),IMG); KS.forEach(k=>G.mkCity(k,CITY[k][1],CITY[k][2],Sim.vec)); on3d=true }catch(e){ document.body.classList.add('flat') }
+  $('#load').remove(); show('title'); $('#start').focus({preventScroll:true}); requestAnimationFrame(t=>{ lt=t; frame(t) }) })();
+</script></body></html>
